@@ -1,0 +1,63 @@
+Design and build a high-quality fact-checking website inspired by AICM.store’s professional aesthetic, but more cohesive and unified across all pages. Use the AICM.store layout, gradient style references, and feel as inspiration for color, typography, and structure.
+
+---
+
+### 1. Design & Layout
+
+- Use a **gradient-based dark / cosmic theme**: deep navy, indigo, and violet tones blending gently.  
+- Create a **3D animated scene** on the landing page: e.g., rotating 3D geometric shapes (polyhedra / wireframe orbs) with subtle glowing edges and gradient color reflections. Use Three.js or React Three Fiber for these 3D elements.  
+- Ensure that the 3D animations appear as a background hero or header, but don’t distract from usability — they must be performance-optimized (LOD, low-poly, or optimized meshes).  
+- Maintain design coherence across all pages (home, chat, claim-checker, about) so it doesn’t feel like different sites: use the same gradient palette, shadow style, border radius, and glass-effect panels.  
+- Use glassmorphism: semi-transparent cards with blurred backdrop, subtle border glow, and soft 3D shadows.
+
+---
+
+### 2. Verdict / Results UI
+
+- Instead of showing a "?" when verdict is unclear, use **“Yes”** or **“No”** (or other verdict labels) with confidence.  
+- Display the verdict in a 3D or semi-3D radial progress circle with percentage: use SVG or canvas.  
+- Animate the radial circle filling from 0 to the calculated percentage (use GSAP or D3/Canvas) with a smooth easing curve.  
+- Use gradient ring for the progress circle: e.g. teal → cyan → purple.  
+- If backend search fails or returns no data, fallback: show a fallback symbol (e.g., gray circular icon with a question mark or “!”), a short error message (“Data unavailable – please retry”), and a “Retry” button.
+
+---
+
+### 3. AI Search / Backend Logic
+
+- Provide an API endpoint `POST /api/verify-claim` that accepts `{ claim: string }`.  
+- Backend must perform multi-source web search (Google / fact-check databases) to fetch relevant URLs.  
+- For each URL, fetch page text, metadata, and ClaimReview schema if available.  
+- Analyze fetched content to estimate “verdict confidence”: use a scoring system combining **source reliability**, **stance**, **number of supporting / contradicting sources**, and **recency**.  
+- Compute a confidence score (0-100%) and a verdict (e.g., “Yes — likely true”, “No — likely false”, or “Unverified”).  
+- Return a structured JSON with `{ verdict, confidence, evidence: [{ source, snippet, url }], status }`.  
+- Implement error-handling: if search or fetch fails, return `status: "error"`; if partial results, return `status: "partial"`.
+
+---
+
+### 4. User Experience & Animations
+
+- When user submits a claim, show an animated “search in progress” 3D loader: for example, a rotating orb or wireframe cube that pulses or changes shape.  
+- As sources are fetched, animate the appearance of “evidence cards” with fade + slight 3D elevation.  
+- Hover interactions on cards: tilt effect, subtle glow, and gradient highlight.  
+- Page transitions: when navigating between main sections (home, verify, about), use smooth page transition animations (fade + slide) without hard cuts.
+
+---
+
+### 5. Performance & Accessibility
+
+- Use Three.js / R3F 3D elements optimized (use low poly, baked lighting, or LOD).  
+- Respect `prefers-reduced-motion`: if user has it enabled, reduce or disable heavy animations or 3D motion.  
+- Lazy-load 3D models and heavy scripts.  
+- Ensure dark-mode contrast is accessible (WCAG AA for text).  
+- Provide alt text / descriptions for animated or 3D elements in case of assistive tech.
+
+---
+
+### 6. Deliverables
+
+- React (or equivalent) codebase with 3D components, UI, and backend API stub.  
+- Animation code (Three.js / GSAP / Framer Motion) for hero 3D, loader, and verdict animations.  
+- JSON schema for backend verify response.  
+- Documentation: how to run (locally / deploy), animation settings, fallback logic, error state handling.  
+- Example of how retry UI works when search fails.
+

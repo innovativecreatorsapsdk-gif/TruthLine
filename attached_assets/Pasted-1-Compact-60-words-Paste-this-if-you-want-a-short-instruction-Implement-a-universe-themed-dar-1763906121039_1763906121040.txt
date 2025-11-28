@@ -1,0 +1,174 @@
+1) Compact (≈60 words) — Paste this if you want a short instruction
+
+Implement a universe-themed dark UI: deep indigo → cosmic purple → teal gradient nebula, animated SVG blobs, starfield particles, and subtle parallax. Use GSAP/Framer Motion for smooth easing. Show verdict as an animated radial progress with numeric percentage and % symbol; if backend search fails show a symbol-only fallback, toast error, and “Retry” + diagnostic link. Respect prefers-reduced-motion.
+
+2) Full Technical Prompt / Spec — Paste this for production output
+
+Project: Universe-dark animated fact-check UI + resilient AI search behavior
+
+Goals:
+Create a premium, dark, universe-mood animation system and a robust verdict UX that displays percentage confidence and handles backend AI-search failures gracefully. Deliver frontend (React/Next.js preferred) + animation code + clear hooks for backend AI search tools.
+
+A. Visual / Animation Requirements (Frontend)
+
+Theme & Colors
+
+Base gradient: #0B1020 (near-black indigo) → #19183F (deep indigo) → #3B2E8A (cosmic purple) → #1FB6C8 (teal accent).
+
+Accent glows: soft cyan and magenta bloom for highlights.
+
+Use CSS variables for palette (--bg-1, --bg-2, --accent, --glow).
+
+Background
+
+Procedural starfield layer (SVG/Canvas) with subtle twinkling (low opacity, random timings).
+
+Animated nebula using morphing SVG blobs with Perlin/FBM noise-based distortion (use an SVG filter or fragment shader if available).
+
+Slow parallax: background layers move slightly on scroll and pointer hover.
+
+Primary Animations
+
+Use GSAP or Framer Motion for timelines:
+
+Hero intro: fade + upward slide with power2.out.
+
+Nebula blobs: continuous slow morph with repeat: -1, yoyo: true, duration ~18–30s.
+
+Particles: low-density drifting particles with subtle speed variance.
+
+Card micro-interactions: hover lift (translateY -6px), shadow bloom, subtle tilt (3D transform).
+
+Use smooth easing (power1.out, expo.out) and spring transitions for UI elements.
+
+AI Chat / Panel
+
+Slide-in assistant panel from bottom-right with blurred glass backdrop (glassmorphism).
+
+Chat bubbles: soft glow, slight inner shadow; typing indicator with three pulsing dots.
+
+Performance & Accessibility
+
+Respect prefers-reduced-motion — reduce/disable morphs and parallax.
+
+Lazy-load heavy animations (start when component enters viewport).
+
+Use low-res particle canvas for mobile; scale down effects below 768px.
+
+B. Verdict UI (Percentage + Symbol) — exact behavior & animations
+
+Primary display
+
+Use an animated radial progress component (SVG circle) that fills to the computed confidence value (0–100).
+
+Centre shows numeric percentage (e.g., 82%) with the % symbol styled as part of the number (not separate icon).
+
+Animate from 0 → value with eased progress (duration: 1.2s, ease: expo.out) and a soft glow on complete.
+
+Symbol-only fallback mode
+
+If backend cannot return numeric confidence (search failed / timeout / partial data), show a symbol-only fallback:
+
+A stylized glyph (dashed ring + question mark or small verified icon) with subtle pulse.
+
+Tooltip / inline caption: “Confidence unavailable — data incomplete.”
+
+Provide two actions: Retry (re-run search) and View cached sources (if any).
+
+Keep visual parity: symbol mode uses same radial frame but with animated dashed stroke and neutral gradient.
+
+Error & Partial Data UI
+
+If search returns partial results, show percentage with small suffix: ~82% or 82% (partial) and an info icon that opens a panel listing missing sources or reasons for reduced confidence.
+
+Show a brief provenance panel: top 3 sources, timestamps, and a small domain-reliability score.
+
+C. AI Search / Backend Integration (robust, production-minded)
+
+Agent workflow (logical)
+
+POST /api/check receives { claim: string, mode?: "fast"|"deep" }.
+
+Backend agent runs in phases:
+
+Sanitize & canonicalize claim (lowercase, trim, extract entities).
+
+Parallel multi-search: call web_search() across at least 3 engines (Google / Bing / FactCheck API / Serper or Tavily). Limit: top N results (10).
+
+Fetch & extract: call fetch_url() for each candidate, extract article text, ClaimReview metadata, timestamps.
+
+Deduplicate & cluster by semantic similarity (embeddings) and time.
+
+Stance analysis: for each source, compute stance ∈ {supports, contradicts, neutral}.
+
+Score aggregation: compute final confidence = weighted function of [source_credibility, stance_strength, corroboration_count, recency].
+
+Return JSON with verdict_label, confidence (0–1 float), evidence[], status.
+
+Timeouts & partial results
+
+Per external search/fetch call: set a 6–10s timeout.
+
+If some tools timeout, still return partial aggregated result but mark status: "partial" and set confidence as best-estimate.
+
+If all tools fail or none return meaningful data, return status: "error" and include error_code and diagnostics.
+
+Graceful frontend handling
+
+Frontend treats status:
+
+ok: show numeric % and evidence.
+
+partial: show numeric % with (partial) and “why” panel.
+
+error: display symbol-only fallback + retry + offline cached suggestions.
+
+Show streaming UI while agent runs: progressive loading skeletons, incremental evidence cards as sources arrive.
+
+Retries & Backoff
+
+Implement exponential backoff for transient search errors; allow frontend to request retry=true.
+
+Use circuit breaker logic to prevent flooding external APIs when they fail.
+
+Caching & Archiving
+
+Cache search results for identical claims for a TTL (e.g., 24 hours).
+
+Archive source snapshots (Wayback or local snapshot) and provide archived_url in evidence.
+
+Logging & Diagnostics
+
+Log search tool latencies, error codes, and number of successful fetches.
+
+Return actions_taken in response for transparency (e.g., ["searched_google","fetched_reuters","fetched_bbc"]).
+
+D. Confidence Calculation (suggested formula)
+
+confidence = normalize( w1 * avg_source_score + w2 * corroboration_score + w3 * recency_score - w4 * contradiction_penalty )
+
+Recommend starting weights: w1=0.4, w2=0.35, w3=0.15, w4=0.1.
+
+Source score: function of domain trust (manual seed list + heuristics), article type (editorial vs blog), and ClaimReview presence.
+
+E. UX Edge Cases & Notes
+
+No-results: show friendly copy: “No reliable sources found. Try reformulating the claim or try ‘Deep Search’.” Show suggestions.
+
+User feedback: allow users to flag final verdict; record for human moderation later.
+
+Security: sanitize all fetched HTML and block mixed content.
+
+Accessibility: aria labels for animated elements; give numeric text alternative for radial progress.
+
+F. Deliverables (what to return)
+
+Frontend components (React) with animation code (GSAP/Framer Motion) and CSS variables for gradients.
+
+Reusable radial progress component with fallback behavior.
+
+Backend pseudo-implementation (Node/Express or FastAPI) with /api/check endpoint and mock tool implementations (web_search, fetch_url, extract_text) plus documentation for hooking real search APIs.
+
+Example integration test: simulate partial timeouts and show frontend UI states.
+
+README with deployment notes: timeouts, API keys, caching, and running locally.

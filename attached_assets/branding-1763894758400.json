@@ -1,0 +1,115 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Roboto",
+      "role": "body"
+    },
+    {
+      "family": "Suisse",
+      "role": "heading"
+    },
+    {
+      "family": "Arial",
+      "role": "body"
+    },
+    {
+      "family": "Helvetica",
+      "role": "body"
+    },
+    {
+      "family": "Georgia",
+      "role": "display"
+    }
+  ],
+  "colors": {
+    "primary": "#0A1038",
+    "accent": "#F4FAFF",
+    "background": "#FFFFFF",
+    "textPrimary": "#030930",
+    "link": "#030930"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Roboto",
+      "heading": "Suisse"
+    },
+    "fontStacks": {
+      "heading": [
+        "primary"
+      ],
+      "body": [
+        "primary"
+      ],
+      "paragraph": [
+        "primary"
+      ]
+    },
+    "fontSizes": {
+      "h1": "16px",
+      "h2": "40px",
+      "body": "18px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "15px"
+  },
+  "components": {
+    "input": {
+      "borderColor": "#CCCCCC",
+      "borderRadius": "15px"
+    },
+    "buttonPrimary": {
+      "background": "#0A1038",
+      "textColor": "#FFFFFF",
+      "borderRadius": "12px",
+      "shadow": "none"
+    },
+    "buttonSecondary": {
+      "background": "#F4FAFF",
+      "textColor": "#000000",
+      "borderColor": "#D5ECFF",
+      "borderRadius": "13px",
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "https://aicm.store/static/media/logo.f2eb6ec924733791bff83bc0cacb947a.svg",
+    "favicon": "https://aicm.store/favicon.ico",
+    "ogImage": null
+  },
+  "__framework_hints": [],
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "The logo matches the brand name 'AICM' and is located in the header, linking to the homepage, making it the main brand logo.",
+    "confidence": 0.98
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 1,
+      "text": "Explore now",
+      "reasoning": "Button #1 has a vibrant background color (#0A1038) which is the brand color, and the text 'Explore now' is action-oriented, making it the primary CTA."
+    },
+    "secondary": {
+      "index": 0,
+      "text": "Whitepaper",
+      "reasoning": "Button #0 has a different background color (#F4FAFF) and is less prominent compared to the primary button, making it suitable as the secondary CTA."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "modern",
+    "energy": "medium",
+    "targetAudience": "tech-savvy individuals and businesses interested in AI solutions."
+  },
+  "designSystem": {
+    "framework": "material",
+    "componentLibrary": null
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  }
+}

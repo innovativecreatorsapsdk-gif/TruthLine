@@ -1,0 +1,202 @@
+PROMPT:
+Create a complete, professional, modern, animated fact-checking website with the following requirements:
+
+1. Website Purpose
+
+The website must allow users to verify facts, rumors, news, claims, or screenshots using an integrated AI fact-checking assistant.
+The tone of the site must be reliable, trustworthy, and clean, similar to real professional fact-checking platforms.
+
+2. Overall Design Requirements
+
+Use smooth, minimalistic animations for page transitions, hover effects, card interactions, and buttons.
+
+Use a modern UI/UX style similar to Apple / Google / modern SaaS websites.
+
+Use soft gradients, rounded cards, glassmorphism, or subtle shadows.
+
+Fully responsive for mobile, tablet, desktop.
+
+Use a clean, professional color palette.
+
+Typography must be neat and modern.
+
+3. Pages / Windows / Sections Needed
+
+Create the following pages or sections within the website:
+
+A. Home Page
+
+Hero animation (smooth fade-in, sliding text, or Lottie animation integration).
+
+Headline: “Verify Truth. Fight Misinformation.”
+
+Subheadline: “Use our AI-powered fact-checking assistant to analyze claims, rumors, news & screenshots.”
+
+Main CTA button: “Start Fact-Checking”
+
+Place a floating animated AI chat button in the bottom-right corner.
+
+B. AI Fact-Checker Chat Window
+
+Build a dedicated AI Chat Interface, embedded as a sliding panel or pop-up.
+
+Requirements:
+
+Styled like a professional AI chat panel.
+
+Should feel like a separate “assistant window.”
+
+Include conversation bubbles, smooth scrolling, typing indicator animation.
+
+AI should respond in factual, concise, evidence-based output.
+
+Users can input text claims or questions.
+
+C. Claim Verification Box
+
+A dedicated window for checking claims:
+
+Input box: “Paste any claim or rumor here…”
+
+Verify Button
+
+Output area with:
+
+Verdict (True / False / Misleading / Unverified)
+
+Summary
+
+Evidence list
+
+Links
+
+Confidence score
+
+Add animated checkmark / cross icon based on verdict.
+
+D. Screenshot Fact-Checker
+
+A separate page or panel:
+
+Image upload box
+
+AI extracts text (OCR)
+
+AI verifies extracted claim
+
+Results displayed in same animated verdict style
+
+E. Trending Rumors Dashboard
+
+A dynamic dashboard-style section:
+
+Cards showing trending rumors
+
+Each card shows:
+
+Claim
+
+Mini verdict
+
+“View Analysis” button
+
+Cards should animate on hover.
+
+F. Trusted Sources Library
+
+A clean “informational resources” page with:
+
+List of credible news organizations
+
+List of global fact-checking agencies
+
+Short educational articles about misinformation
+
+Minimal animations (fade or slide)
+
+G. About / Contact Page
+
+Include a brief “mission statement,” website purpose, and contact form.
+
+4. Integrations
+AI Integration
+
+Embed an AI assistant that can:
+
+Search the web
+
+Analyze claims
+
+Give evidence-backed responses
+
+Explain reasoning
+
+Provide sources
+
+You may use:
+
+Replit AI
+
+OpenAI Assistants
+
+Any integrated Replit tool or plugin
+
+Chat interface must connect to this backend.
+
+5. Technical Requirements
+
+Use a clean frontend framework (React, Next.js, or standard HTML/CSS/JS with animation libraries).
+
+Use libraries like:
+
+GSAP
+
+Framer Motion
+
+Lottie
+
+AOS
+
+Should generate reusable components for cards, buttons, windows.
+
+Include proper file structure.
+
+Include styling best practices.
+
+Backend endpoints for:
+
+claim verification
+
+screenshot submission
+
+aggregation of trending rumors
+
+6. Final Delivery Expectation
+
+Replit should output:
+
+Full source code
+
+Frontend + backend
+
+All pages
+
+AI chat interface
+
+Claim verifier logic
+
+Animations
+
+A running preview link
+
+A clean, polished, production-level website
+
+7. Additional Notes
+
+Avoid childish or unprofessional styling.
+
+The site must feel like a Silicon Valley–level product.
+
+User experience should be smooth and elegant.
+
+Keep animation subtle, not overwhelming.

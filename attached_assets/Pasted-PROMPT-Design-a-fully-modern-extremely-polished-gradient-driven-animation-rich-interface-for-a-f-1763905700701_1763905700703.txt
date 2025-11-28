@@ -1,0 +1,123 @@
+PROMPT:
+Design a fully modern, extremely polished, gradient-driven, animation-rich interface for a fact-checking website.
+Focus entirely on design quality, motion, textures, and premium visual aesthetics.
+
+1. Visual Style Requirements
+
+Use luxury-grade gradients (deep blues, purples, cyans, sunset shades, neon blends).
+
+Prefer soft, creamy gradients for backgrounds and high-contrast neon gradients for buttons.
+
+Add glassmorphism layers with subtle blur, transparency, and depth.
+
+Use smooth, glossy textures and soft reflections.
+
+Avoid flat or pale colors — everything must feel vivid, layered, and dimensional.
+
+2. Animation & Motion Requirements
+
+Use GSAP, Framer Motion, or similar for premium animations.
+
+Include:
+
+ultra-smooth fade-ins
+
+gentle parallax scroll effects
+
+micro-interactions on hover
+
+button ripple animations
+
+floating blob gradient animations
+
+card tilt animations
+
+soft, spring-based transitions
+
+Motion must feel soft, fluid, elegant, not noisy.
+
+3. Layout & Component Design
+
+Use a full-screen hero section with gradient waves or animated blobs behind the text.
+
+Add floating UI elements with depth shadows and 3D layering.
+
+Cards should have:
+
+curved corners
+
+gradient borders
+
+light glows
+
+hover lift + shadow bloom effect
+
+Buttons must include gradient backgrounds, shine passes, and subtle pulse animations.
+
+4. UI Elements to Style
+
+Design beautiful versions of the following:
+
+Claim Verification Cards
+
+AI Chat Window
+
+Screenshot Upload Box
+
+Trending Rumor Cards
+
+Navigation Bar (semi-transparent glass style)
+
+Footer (smooth gradient fade)
+
+AI Chat Window should slide in/out with:
+
+soft easing
+
+blurred backdrop
+
+floating chat bubbles with fade + scale
+
+5. Typography
+
+Use modern Sans fonts (Inter / Plus Jakarta Sans / SF Pro style).
+
+Include variable font weights for a luxurious, editorial feel.
+
+Headings should appear with smooth upward fade & letter-spacing animation.
+
+6. Overall Atmosphere
+
+The entire design must feel:
+
+premium
+
+futuristic
+
+smooth
+
+high-trust
+
+visually impressive
+
+animated but clean
+
+visually cohesive with gradients and motion
+
+A “Silicon Valley meets futuristic newsroom” aesthetic.
+
+7. Delivery
+
+Generate:
+
+full UI
+
+reusable components
+
+responsive layout
+
+professionally animated sections
+
+gradient-based color system
+
+polished transitions everywhere
